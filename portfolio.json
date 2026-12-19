@@ -1,0 +1,13 @@
+{
+  "title": "Voice Notes Studio",
+  "domain": "Frontend engineering",
+  "summary": "Offline-first voice recorder in React and TypeScript with a headless audio core, waveforms, IndexedDB storage, full keyboard and screen-reader support, and three languages including right-to-left.",
+  "highlights": [
+    "Framework-agnostic recorder and player core driven by an explicit state machine, with races tested using fakes",
+    "Virtualized listbox that keeps 13 DOM rows for 2,000 recordings while staying keyboard navigable",
+    "Automated gates: unit tests, Playwright with fake media devices, axe checks and a bundle-size budget"
+  ],
+  "stack": ["React", "TypeScript", "Vite", "Web Audio", "MediaRecorder", "IndexedDB", "Web Workers", "Vitest", "Playwright"],
+  "image": "docs/images/app-light.png",
+  "folder": "voice-notes-studio"
+}

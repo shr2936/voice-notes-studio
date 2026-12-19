@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1b1b21;
+  --muted: #55555f;
+  --line: #80808c;
+  --accent: #4b3fd1;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --wave: #9a9aa8;
+  --selected: #e8e6fb;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #131318;
+  --card: #1d1d25;
+  --text: #ececf2;
+  --muted: #b4b4c0;
+  --line: #75757f;
+  --accent: #a89eff;
+  --on-accent: #16123d;
+  --danger: #ffb4ab;
+  --wave: #62626e;
+  --selected: #2f2b57;
+}
+/* Same values as above: CSS cannot share one block between a selector and a media query. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    color-scheme: dark;
+    --bg: #131318;
+    --card: #1d1d25;
+    --text: #ececf2;
+    --muted: #b4b4c0;
+    --line: #75757f;
+    --accent: #a89eff;
+    --on-accent: #16123d;
+    --danger: #ffb4ab;
+    --wave: #62626e;
+    --selected: #2f2b57;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 1rem; max-width: 68rem; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+header p { margin: 0.25rem 0 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.column { display: grid; gap: 1rem; min-width: 0; }
+.card { background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 40%, transparent); border-radius: 0.75rem; padding: 1rem; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: var(--danger); font-weight: 600; }
+
+button, select, input:not([type='checkbox']) {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  min-height: 2.75rem;
+}
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button[data-recording='true'] { background: var(--danger); border-color: var(--danger); color: var(--card); }
+button[aria-disabled='true'] { cursor: progress; }
+button.danger { color: var(--danger); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.actions, .settings { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.inline { display: inline-flex; align-items: center; gap: 0.4rem; }
+.rename { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+.rename input { flex: 1; min-width: 8rem; }
+
+.live { margin-bottom: 0.75rem; text-align: center; }
+.live canvas { display: block; width: 100%; height: 5rem; }
+.clock { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.wave { cursor: pointer; touch-action: none; border-radius: 0.25rem; }
+.wave canvas { display: block; width: 100%; height: 4.5rem; }
+.times { display: flex; justify-content: space-between; margin: 0.25rem 0 0.75rem; font-variant-numeric: tabular-nums; }
+
+.library-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.list { height: min(28rem, 60vh); overflow: auto; margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+.list-spacer { position: relative; }
+.row { position: absolute; inset-inline: 0; display: flex; flex-direction: column; justify-content: center; padding-inline: 0.75rem; cursor: pointer; border-inline-start: 4px solid transparent; }
+.row[aria-selected='true'] { background: var(--selected); border-inline-start-color: var(--accent); }
+.row-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-meta { font-size: 0.8rem; color: var(--muted); }
+
+dialog { color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; max-width: min(24rem, 90vw); }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 0.5rem; top: -10rem; background: var(--card); padding: 0.5rem; }
+.skip:focus { top: 0.5rem; z-index: 1; }
+
+@media (max-width: 46rem) {
+  body { padding: 0.75rem; }
+  main { grid-template-columns: minmax(0, 1fr); }
+}
